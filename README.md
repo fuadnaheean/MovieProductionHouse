@@ -1,49 +1,62 @@
 # Movie Production House
 
-Movie Production House is a Java desktop application that demonstrates how a film studio can coordinate production, finance, distribution, audience services, and content compliance. It uses object-oriented Java with JavaFX and FXML (designed for use with Scene Builder).
+A Java desktop demo of film-studio workflows, built with object-oriented Java, JavaFX, and FXML. The FXML screens can be edited with Scene Builder.
 
-## Role portals
+## Features
 
-The sign-in screen provides eight demo roles. Each role dashboard groups its work into eight feature areas:
+The sign-in screen provides eight demo roles. Each role dashboard contains eight feature areas:
 
-| Role | Example responsibilities |
+| Role | Feature areas |
 | --- | --- |
-| Actor | Scripts, rehearsals, shoot schedules, calendar, feedback, costume and makeup, promotion, and career progress |
-| Finance | Budgets, expenses, payments, investor records, reports, overruns, purchase approvals, and cash flow |
-| Director | Production status, dailies, crew requests, alerts, equipment, set logs, and task tracking |
-| Producer | Call sheets, incidents, emergency requests, locations, inventory, completion tracking, messaging, and directives |
-| Executive | Pitch and budget review, production monitoring, market trends, talent deals, milestones, screenings, and ROI |
-| Exhibitor | Film catalog, license requests, screenings, box office, KDM, engagement closeout, and settlements |
-| Audience | Movie discovery, playback, history, reviews, subscriptions, wallet, and complaints |
-| Compliance Officer | Content review, approvals, complaints, flags, ratings, guidelines, reports, and suspensions |
+| Actor | View scripts, rehearsal schedule, shooting status, full calendar, director feedback, costume and makeup, promotion tasks, career progress |
+| Finance | Create budget, track expenses, process payments, manage investors, generate reports, review budget overruns, approve purchases, view daily cash flow |
+| Director | Production dashboard, ongoing production, production alerts, daily footage, requests, crew assignments, equipment and set logs, task board |
+| Producer | Daily call sheet, log incidents, request emergency resources, set location, inventory status, component completion, secure messaging, directives |
+| Executive | Review pitches, approve budgets, monitor production, analyze market trends, approve talent deals, manage milestones, review test screenings, evaluate ROI |
+| Exhibitor | Browse films, request film licenses, download DCP, schedule screenings, track box office, manage KDM, end engagement, generate settlement |
+| Audience | Browse and search movies, watch a movie, playback history, submit a review, premium subscription, wallet, file a complaint, register an audience account |
+| Compliance Officer | Compliance dashboard, approve content, review complaints, flag content, manage guidelines, assign ratings, generate reports, suspend content |
 
-The project contains JavaFX FXML screens and controllers for these workflows, with fictional local sample data only. Every sample name, address, date, identifier, complaint, and movie title is fabricated; subscriber addresses use the reserved `example.test` domain, and movie titles are clearly labeled as demos. Some screens are prototypes or use simulated operations; this is not a complete studio-management or payment system.
+Some screens are prototypes or simulate operations; this is not a complete studio-management or payment system.
 
-## Requirements
+## Technology
 
-- JDK 21
-- Windows for the commands below
+- Java 21
+- JavaFX 21 and FXML
+- Maven Wrapper
+- JUnit 5
 
-## Run
+## Run locally
 
-From the project root:
+Install JDK 21. The commands below use Windows PowerShell. From the project root, run:
 
 ```powershell
 .\mvnw.cmd javafx:run
 ```
 
-The sign-in screen lists the demo email/password pairs. They are public, disposable demo credentials; never reuse them for real accounts.
+The login screen lists the demo email/password pairs. These are public, disposable demo credentials; never reuse them for real accounts.
 
-## Test
+## Run tests
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-Tests cover demo-account authentication, password hashing and subscriber storage, plus loading the role feature FXML screens.
+The tests cover demo-account authentication, password hashing, subscriber storage, and loading the role-feature FXML screens.
 
-## Data and security
+## Project layout
 
-Audience registration data is stored locally under `data/`. Registered audience passwords are hashed with PBKDF2-HMAC-SHA256 before storage; legacy audience records are upgraded to password hashes when the account next signs in. The application does not connect to external services. Runtime files, IntelliJ workspace files, and Maven build output are excluded from Git. Only `data/guidelines.txt` is tracked from the data directory.
+| Path | Contents |
+| --- | --- |
+| `src/main/java/` | Java application, role dashboards, models, and controllers |
+| `src/main/resources/` | FXML views |
+| `src/test/java/` | JUnit tests |
+| `data/guidelines.txt` | Sample compliance guidelines |
 
-This is a local demo, not a production authentication service. Demo-role credentials are hard-coded and visible in the application. Do not store real personal or payment data, reuse real passwords, or expose the application as a network service.
+## Demo data and security
+
+All included sample names, addresses, dates, identifiers, complaints, and movie titles are fictional. Subscriber sample addresses use the reserved `example.test` domain; demo login accounts use `moviehouse.test`. Do not enter real personal, payment, or account information.
+
+Audience registration is stored locally under `data/`. Subscriber passwords are hashed with PBKDF2-HMAC-SHA256 before storage, and legacy records are upgraded when the account next signs in. Runtime data, IDE files, and Maven build output are excluded from Git; only `data/guidelines.txt` is tracked.
+
+The application does not connect to external services or provide a network service. Demo-role credentials are hard-coded and visible in the application, so this project is not a production authentication system. Never reuse real passwords or expose real personal or payment data in the demo.

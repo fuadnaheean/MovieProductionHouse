@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="650.0" prefWidth="720.0" spacing="14.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.spring26.section2.group13.movieproductionhouse.LoginViewController">
+    <padding><Insets bottom="22.0" left="24.0" right="24.0" top="22.0"/></padding>
+    <Label text="Movie Production House">
+        <font><Font name="System Bold" size="26.0"/></font>
+    </Label>
+    <Label text="Sign in to open your role dashboard"/>
+    <GridPane alignment="CENTER" hgap="12.0" vgap="10.0">
+        <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="emailTF" prefWidth="300.0" promptText="name@moviehouse.test"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Password" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <PasswordField fx:id="passwordPF" promptText="Password"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    </GridPane>
+    <HBox alignment="CENTER" spacing="12.0">
+        <Button defaultButton="true" mnemonicParsing="false" onAction="#handleLogin" text="Log In"/>
+        <Button mnemonicParsing="false" onAction="#goToSignUp" text="Create Audience Account"/>
+    </HBox>
+    <Label fx:id="errorLabel" textFill="#b91c1c" wrapText="true"/>
+    <VBox spacing="6.0" style="-fx-background-color: #f1f5f9; -fx-background-radius: 8;">
+        <padding><Insets bottom="12.0" left="16.0" right="16.0" top="12.0"/></padding>
+        <Label text="Local demo accounts only - never use real or reused passwords">
+            <font><Font name="System Bold" size="15.0"/></font>
+        </Label>
+        <Label text="Actor: actor@moviehouse.test / Actor123!"/>
+        <Label text="Finance: finance@moviehouse.test / Finance123!"/>
+        <Label text="Director: director@moviehouse.test / Director123!"/>
+        <Label text="Producer: producer@moviehouse.test / Producer123!"/>
+        <Label text="Executive: executive@moviehouse.test / Executive123!"/>
+        <Label text="Exhibitor: exhibitor@moviehouse.test / Exhibitor123!"/>
+        <Label text="Audience: audience@moviehouse.test / Audience123!"/>
+        <Label text="Compliance Officer: compliance@moviehouse.test / Compliance123!"/>
+    </VBox>
+</VBox>

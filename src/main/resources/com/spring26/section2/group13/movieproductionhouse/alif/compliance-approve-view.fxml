@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.spring26.section2.group13.movieproductionhouse.alif.ComplianceApproveViewController">
+   <children>
+      <Label layoutX="85.0" layoutY="96.0" text="Content awaiting release approval"/>
+      <ComboBox fx:id="pendingMoviesCB" layoutX="85.0" layoutY="128.0" prefWidth="430.0" promptText="Select a movie"/>
+      <TextArea fx:id="approvalNotesTA" layoutX="85.0" layoutY="176.0" prefHeight="100.0" prefWidth="430.0" promptText="Approval notes (optional)"/>
+      <Button layoutX="274.0" layoutY="300.0" mnemonicParsing="false" onAction="#handleApproveButton" text="Approve" />
+      <Text layoutX="230.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Approve Release">
+         <font>
+            <Font name="System Bold" size="21.0" />
+         </font>
+      </Text>
+   </children>
+</AnchorPane>
